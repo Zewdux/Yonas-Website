@@ -16,7 +16,7 @@ body {
   flex-direction: column;
   font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
   color: var(--text);
-  background-image: url(/Attaches/Blue\ BG1.jpg);
+  background-image: url(../Attaches/Blue\ BG1.jpg);
   /* background-color: var(--navy); */
   /* background-image:
     radial-gradient(900px 700px at 78% 48%, rgba(46, 52, 235, .55), transparent 70%),
