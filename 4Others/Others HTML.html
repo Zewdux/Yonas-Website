@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Others | Yonas Shiferaw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../2EandP/EandP CSS.css">
+  <link rel="stylesheet" href="Others CSS.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Yonas Shiferaw</a>
+    <nav class="links">
+      <a href="../Home HTML.html">Home</a>
+      <a href="../2EandP/EandP HTML.html">E&amp;P</a>
+      <a href="../3About/About HTML.html">About</a>
+      <a href="../4Others/Others HTML.html" class="active">Others</a>
+      <a href="../5Contact/Contact HTML.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <h1 class="page-title">My Other Works</h1>
+    <p class="page-sub">Creative work outside of code: edits, designs and music.</p>
+
+    <!-- Visual edits -->
+    <h2 class="section-title">Visual edits</h2>
+    <p class="section-lead">Photo and design work.</p>
+    <div class="grid grid-3">
+
+      <article class="card visual-card">
+        <img class="visual-img" src="../Attaches/Purple Sky.jpg" width="1080" height="1350" alt="Evening sky photo edit">
+        <div class="visual-body">
+          <h3>Evening sky</h3>
+          <p>A colour-graded sky photo with soft pink and blue tones.</p>
+          <span class="chip">Photo Edit</span>
+        </div>
+      </article>
+
+      <article class="card visual-card">
+        <img class="visual-img" src="../Attaches/Website Design Demo.png" width="1080" height="1350" alt="Personal poster graphic design">
+        <div class="visual-body">
+          <h3>The First Website Design</h3>
+          <p>A red poster layout built around bold, oversized lettering.</p>
+          <span class="chip">Website design</span>
+        </div>
+      </article>
+
+      <article class="card visual-card">
+        <img class="visual-img" src="../Attaches/Thomas Edison.jpg" width="1080" height="1350" alt="Personal poster graphic design">
+        <div class="visual-body">
+          <h3>Thomas Edison</h3>
+          <p>An image taken last year, infront of Thomas Edison Student's Dormstory.</p>
+          <span class="chip">Color Grading</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Beats -->
+    <h2 class="section-title">Beats</h2>
+    <p class="section-lead">Music I made in my school years.</p>
+    <div class="grid grid-2">
+
+      <div class="card beat-card">
+        <button class="beat-btn" type="button" data-audio="beat-01" aria-label="Play Beat 01">
+          <span class="beat-icon">▶</span>
+        </button>
+        <div class="beat-info">
+          <h3>Beat 01</h3>
+          <p>Grade 12 sessions</p>
+          <div class="bar"><i style="width:36%"></i></div>
+        </div>
+        <!-- AUDIO 1: save as  audio/beat-01.mp3  (rename extension if .wav/.m4a) -->
+        <audio id="beat-01" src="../Attaches/Beat1.mp3" preload="none"></audio>
+      </div>
+
+      <div class="card beat-card">
+        <button class="beat-btn" type="button" data-audio="beat-02" aria-label="Play Beat 02">
+          <span class="beat-icon">▶</span>
+        </button>
+        <div class="beat-info">
+          <h3>Beat 02</h3>
+          <p>Grade 12 sessions</p>
+          <div class="bar"><i style="width:52%"></i></div>
+        </div>
+        <!-- AUDIO 2: save as  audio/beat-02.mp3  (rename extension if .wav/.m4a) -->
+        <audio id="beat-02" src="../Attaches/Beat2.mp3" preload="none"></audio>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="others-cta">
+      <h2>Want to work together?</h2>
+      <p>I’m open to creative and software projects.</p>
+      <a class="btn btn-primary" href="../5Contact/Contact HTML.html">Contact me</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 Yonas Shiferaw. All rights reserved.</footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.beat-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const audio = document.getElementById(btn.dataset.audio);
+        const icon = btn.querySelector('.beat-icon');
+        if (!audio) return;
+
+        document.querySelectorAll('audio').forEach(a => {
+          if (a !== audio) {
+            a.pause();
+            const otherBtn = document.querySelector(`[data-audio="${a.id}"] .beat-icon`);
+            if (otherBtn) otherBtn.textContent = '▶';
+          }
+        });
+
+        if (audio.paused) {
+          audio.play().then(() => { icon.textContent = '❚❚'; }).catch(() => {});
+        } else {
+          audio.pause();
+          icon.textContent = '▶';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

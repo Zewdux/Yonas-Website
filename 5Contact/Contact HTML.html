@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Yonas Shiferaw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../2EandP/EandP CSS.css">
+  <link rel="stylesheet" href="Contact CSS.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Yonas Shiferaw</a>
+    <nav class="links">
+      <a href="../Home HTML.html">Home</a>
+      <a href="../2EandP/EandP HTML.html">E&amp;P</a>
+      <a href="../3About/About HTML.html">About</a>
+      <a href="../4Others/Others HTML.html">Others</a>
+      <a href="../5Contact/Contact HTML.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page contact-page">
+
+    <h1 class="page-title">Contact me</h1>
+    <p class="page-sub">Send me a message and I’ll get back to you.</p>
+
+    <div class="contact-layout">
+      <div class="contact-photo-wrap">
+        <div class="contact-photo">
+          <img src="../Attaches/Profile Image.png" width="640" height="640" alt="Portrait of Yonas Shiferaw">
+        </div>
+      </div>
+
+      <form class="card contact-form" action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="" required>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="" required></textarea>
+        </div>
+
+        <label class="terms-row">
+          <input type="checkbox" name="terms" required>
+          <span>I agree to the terms</span>
+        </label>
+
+        <button class="btn btn-primary contact-submit" type="submit">Send message</button>
+      </form>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">© 2026 Yonas Shiferaw. All rights reserved.</footer>
+
+  <script>
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        if (contactForm.getAttribute('action') === '#') {
+          e.preventDefault();
+          alert('Message ready. Connect a form endpoint (such as Formspree) to send submissions.');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
